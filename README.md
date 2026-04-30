@@ -56,10 +56,10 @@ may start the program at 1.35am to reach that goal (based on your schedules).
 
 # installation
 
-## Install Raspbian Buster Lite
+## Install Raspberry Pi OS Lite
 
-- Go to [raspberrypi.org](https://www.raspberrypi.org/) and download their [latest image](https://downloads.raspberrypi.org/raspbian_lite_latest)
-- Write the image onto your SD card using [Etcher](https://www.balena.io/etcher/)
+- Go to [raspberrypi.com](https://www.raspberrypi.com/software/) and use the Raspberry Pi Imager, or download their [latest image](https://downloads.raspberrypi.org/raspios_lite_armhf_latest)
+- Write the image onto your SD card using the Raspberry Pi Imager or [Etcher](https://www.balena.io/etcher/)
 
 ## Setup your environment
 
