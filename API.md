@@ -15,7 +15,7 @@ Returns a JSON with all sprinklers as an array of a map
     'group' : <int: Not used yet>,
     'schedule' : {
       'duration' : <int: minutes>,
-      'cycles' : <int: cycles it should run, minium 1>,
+      'cycles' : <int: cycles it should run, minimum 1>,
       'days' : <int: days it should run>,
       'shift' : <int: shift start day>
     }
