@@ -193,11 +193,17 @@ function updateProgramStatus() {
     }).done(function(e, data) {
       if (e.running)
         $('#programRunning').modal('show')
+
+      var sprinklersList = "";
+      if (e.next_sprinklers && e.next_sprinklers.length > 0) {
+        sprinklersList = "<br><strong>Sprinklers running next:</strong> " + e.next_sprinklers.join(", ");
+      }
+
       // Update the runtime info
       if (e.duration > 0)
-        $('#next-run').text('Next scheduled run happens at ' + time2str(e.start, false) + ' (runtime of ' + time2str(e.duration, true) + ')');
+        $('#next-run').html('Next scheduled run happens at ' + time2str(e.start, false) + ' (runtime of ' + time2str(e.duration, true) + ')' + sprinklersList);
       else
-        $('#next-run').text('No scheduled sprinklers today, next run in ' + e.next + ' day' + (e.next > 1 ? 's' : ''));
+        $('#next-run').html('No scheduled sprinklers today, next run in ' + e.next + ' day' + (e.next > 1 ? 's' : '') + sprinklersList);
     }).fail(function(e, data) {
       alert('Unable to load program state, please reload');
     });
@@ -348,4 +354,3 @@ function setup() {
     }
   });
 }
-

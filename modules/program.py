@@ -28,6 +28,7 @@ class program(Thread):
     self.work = []
     self.duration = 0
     self.daysBeforeNextRun = 9999
+    self.nextRunSprinklers = []
     for sprinkler in sprinklers:
       if not sprinkler.enabled:
         continue
@@ -37,7 +38,13 @@ class program(Thread):
       daysBeforeNextRun = calcDay - ((self._getDayCounter() + sprinkler.schedule.shift) % calcDay)
       if daysBeforeNextRun == calcDay:
         daysBeforeNextRun = 0
-      self.daysBeforeNextRun = min(self.daysBeforeNextRun, daysBeforeNextRun)
+
+      if daysBeforeNextRun < self.daysBeforeNextRun:
+        self.daysBeforeNextRun = daysBeforeNextRun
+        self.nextRunSprinklers = [sprinkler.name]
+      elif daysBeforeNextRun == self.daysBeforeNextRun:
+        self.nextRunSprinklers.append(sprinkler.name)
+
       if daysBeforeNextRun != 0:
         logging.debug('Skipping %s due to days=%d x %d, shift=%d setting (next run in %d days)', sprinkler.name, sprinkler.schedule.days, sprinkler.schedule.scaling, sprinkler.schedule.shift, daysBeforeNextRun)
         continue
@@ -60,6 +67,9 @@ class program(Thread):
 
   def getDaysBeforeNextRun(self):
     return self.daysBeforeNextRun
+
+  def getNextRunSprinklers(self):
+    return self.nextRunSprinklers
 
   def getEstimatedDuration(self):
     return self.duration

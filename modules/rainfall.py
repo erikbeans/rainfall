@@ -143,6 +143,9 @@ class rainfall(Thread):
   def getProgramDaysUntilNext(self):
     return self.program.getDaysBeforeNextRun()
 
+  def getProgramNextRunSprinklers(self):
+    return self.program.getNextRunSprinklers()
+
   def start(self):
     self.quit = False
     Thread.start(self)

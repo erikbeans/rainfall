@@ -211,7 +211,8 @@ def program():
       'running' : rf.programRunning,
       'start' : rf.getProgramStart(),
       'duration' : rf.getProgramDuration(),
-      'next' : rf.getProgramDaysUntilNext()
+      'next' : rf.getProgramDaysUntilNext(),
+      'next_sprinklers' : rf.getProgramNextRunSprinklers()
     })
   else:
     if 'stop' in request.json:
