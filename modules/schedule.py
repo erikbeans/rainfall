@@ -26,18 +26,26 @@ class schedule:
     self.setScaling(scaling)
 
   def setDuration(self, duration):
+    try:
+      duration = int(duration)
+    except (ValueError, TypeError):
+      duration = getattr(self, 'duration', 1)
     self.duration = 1 if duration < 1 else duration
 
   def setCycles(self, cycles):
+    cycles = int(cycles)
     self.cycles = 1 if cycles < 1 else cycles
 
   def setDays(self, days):
+    days = int(days)
     self.days = 1 if days < 1 else days
 
   def setShift(self, shiftDay):
+    shiftDay = int(shiftDay)
     self.shift = 0 if shiftDay < 0 else shiftDay
 
   def setScaling(self, scaling):
+    scaling = int(scaling)
     self.scaling = 1 if scaling < 1 else scaling
 
   def getCalculatedDays(self):

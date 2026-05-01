@@ -50,6 +50,12 @@ function updateBackend(thiz, value)
   i = thiz.id;
   v = (value == null ? j.val() : value); // Allow override
 
+  if (v === "") {
+    alert("Value cannot be empty.");
+    setSprinkler(s, jj); // Revert the UI to the previous valid state
+    return;
+  }
+
   if (!isNaN(parseInt(v)))
     v = parseInt(v);
 
