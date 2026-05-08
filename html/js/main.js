@@ -14,6 +14,8 @@
   * You should have received a copy of the GNU General Public License
   * along with rainfall.  If not, see <http://www.gnu.org/licenses/>.
   */
+var currentView = localStorage.getItem('viewMode') || 'desktop';
+
 function loadSettings()
 {
   $.ajax({
@@ -37,16 +39,8 @@ function loadSettings()
 function updateBackend(thiz, value)
 {
   j = jQuery(thiz);
-  jj = j.parent();
-  s = jj.data('sprinkler')
-  if (s == null) {
-    jj = jj.parent();
-    s = jj.data('sprinkler')
-    if (s == null) {
-      jj = jj.parent();
-      s = jj.data('sprinkler')
-    }
-  }
+  jj = j.closest('.sprinkler-entry');
+  s = jj.data('sprinkler');
   i = thiz.id;
   v = (value == null ? j.val() : value); // Allow override
 
@@ -92,7 +86,7 @@ function updateBackend(thiz, value)
 function toggleEnable(thiz)
 {
   j = jQuery(thiz);
-  s = j.parent().parent().data('sprinkler')
+  s = j.closest('.sprinkler-entry').data('sprinkler');
   if (s.enabled) {
     j.removeClass('btn-success').addClass('btn-secondary');
     updateBackend(thiz, false);
@@ -104,14 +98,14 @@ function toggleEnable(thiz)
 
 function showPIN(thiz)
 {
-  alert("PIN used by this valve: " + jQuery(thiz).parent().parent().data('sprinkler').pin );
+  alert("PIN used by this valve: " + jQuery(thiz).closest('.sprinkler-entry').data('sprinkler').pin );
 }
 
 function deleteStation(thiz)
 {
-  s = jQuery(thiz).parent().parent().data('sprinkler');
+  s = jQuery(thiz).closest('.sprinkler-entry').data('sprinkler');
   if (confirm('Are you sure you wish to delete "' + s.name + '" (PIN ' + s.pin + ')')) {
-    jQuery(thiz).parent().parent().remove();
+    jQuery(thiz).closest('.sprinkler-entry').remove();
     $.ajax({
       type:"POST",
       contentType: "application/json; charset=utf-8",
@@ -126,31 +120,42 @@ function deleteStation(thiz)
   }
 }
 
+function getPlayIcon() {
+  var size = currentView === 'mobile' ? '1.5em' : '1em';
+  return '<svg class="bi bi-play" width="' + size + '" height="' + size + '" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10.804 8L5 4.633v6.734L10.804 8zm.792-.696a.802.802 0 010 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696l6.363 3.692z" clip-rule="evenodd"/></svg>';
+}
+
+function getStopIcon() {
+  var size = currentView === 'mobile' ? '1.5em' : '1em';
+  return '<svg class="bi bi-stop" width="' + size + '" height="' + size + '" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M3.5 5A1.5 1.5 0 015 3.5h6A1.5 1.5 0 0112.5 5v6a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 11V5zM5 4.5a.5.5 0 00-.5.5v6a.5.5 0 00.5.5h6a.5.5 0 00.5-.5V5a.5.5 0 00-.5-.5H5z" clip-rule="evenodd"/></svg>';
+}
+
 function toggleManual(thiz)
 {
   j = jQuery(thiz);
-  s = j.parent().parent().data('sprinkler');
+  s = j.closest('.sprinkler-entry').data('sprinkler');
   if (s.open) {
-    j.removeClass('btn-success').addClass('btn-primary').html('<svg class="bi bi-play" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10.804 8L5 4.633v6.734L10.804 8zm.792-.696a.802.802 0 010 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696l6.363 3.692z" clip-rule="evenodd"/></svg>');
+    j.removeClass('btn-success').addClass('btn-primary').html(getPlayIcon());
     updateBackend(thiz, false);
   } else {
     // First, remove any other ones
     $('#sprinklers #open').each(function() {
-      $(this).removeClass('btn-success').addClass('btn-primary').html('<svg class="bi bi-play" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10.804 8L5 4.633v6.734L10.804 8zm.792-.696a.802.802 0 010 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696l6.363 3.692z" clip-rule="evenodd"/></svg>');
-      $(this).parent().parent().data('sprinkler').open = false;
+      $(this).removeClass('btn-success').addClass('btn-primary').html(getPlayIcon());
+      $(this).closest('.sprinkler-entry').data('sprinkler').open = false;
     });
-    j.removeClass('btn-primary').addClass('btn-success').html('<svg class="bi bi-stop" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M3.5 5A1.5 1.5 0 015 3.5h6A1.5 1.5 0 0112.5 5v6a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 11V5zM5 4.5a.5.5 0 00-.5.5v6a.5.5 0 00.5.5h6a.5.5 0 00.5-.5V5a.5.5 0 00-.5-.5H5z" clip-rule="evenodd"/></svg>');
+    j.removeClass('btn-primary').addClass('btn-success').html(getStopIcon());
     updateBackend(thiz, true);
   }
 }
 
 function addSprinkler(sprinkler)
 {
-  var e = $('#template').clone().removeAttr('id').removeClass('d-none').attr('id', 'entry');
+  var templateId = currentView === 'mobile' ? '#template-mobile' : '#template-desktop';
+  var e = $(templateId).clone().removeAttr('id').removeClass('d-none').attr('id', 'entry');
   setSprinkler(sprinkler, e);
 
   if (sprinkler.open) {
-    e.find('#open').removeClass('btn-primary').addClass('btn-success').html('<svg class="bi bi-stop" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M3.5 5A1.5 1.5 0 015 3.5h6A1.5 1.5 0 0112.5 5v6a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 11V5zM5 4.5a.5.5 0 00-.5.5v6a.5.5 0 00.5.5h6a.5.5 0 00.5-.5V5a.5.5 0 00-.5-.5H5z" clip-rule="evenodd"/></svg>');
+    e.find('#open').removeClass('btn-primary').addClass('btn-success').html(getStopIcon());
   }
 
   e.find('#gpio').text(sprinkler.pin);
@@ -219,7 +224,32 @@ function time2str(m, units) {
   return h + ':' + m;
 }
 
+function updateViewToggleText() {
+  if (currentView === 'mobile') {
+    $('#toggleView').text('Switch to Desktop View');
+  } else {
+    $('#toggleView').text('Switch to Mobile View');
+  }
+}
+
 function setup() {
+  updateViewToggleText();
+  $('#toggleView').click(function(e) {
+    e.preventDefault();
+    currentView = (currentView === 'desktop') ? 'mobile' : 'desktop';
+    localStorage.setItem('viewMode', currentView);
+    updateViewToggleText();
+    
+    // Re-fetch and redraw all sprinklers with the newly selected template
+    $('#sprinklers').empty();
+    $.ajax({
+      url:"/sprinklers",
+      type:"GET",
+    }).done(function(resp){
+      for (s in resp) addSprinkler(resp[s]);
+    });
+  });
+
   $('#add').click(function() {
     name = $('#add_name').val().trim()
     pin = $('#add_pin').val().trim();
