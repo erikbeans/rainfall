@@ -35,7 +35,7 @@ class program(Thread):
       # Make sure scaling is applied appropiately
       sprinkler.schedule.setScaling(scaling)
       calcDay = sprinkler.schedule.getCalculatedDays()
-      daysBeforeNextRun = calcDay - ((self._getDayCounter() + sprinkler.schedule.shift) % calcDay)
+      daysBeforeNextRun = calcDay - ((self._getDayCounter() - sprinkler.schedule.shift) % calcDay)
       if daysBeforeNextRun == calcDay:
         daysBeforeNextRun = 0
 
@@ -46,7 +46,14 @@ class program(Thread):
         self.nextRunSprinklers.append(sprinkler.name)
 
       if daysBeforeNextRun != 0:
-        logging.debug('Skipping %s due to days=%d x %d, shift=%d setting (next run in %d days)', sprinkler.name, sprinkler.schedule.days, sprinkler.schedule.scaling, sprinkler.schedule.shift, daysBeforeNextRun)
+        logging.debug(
+          'Skipping %s due to days=%d x %d, shift=%d setting (next run in %d days)',
+          sprinkler.name,
+          sprinkler.schedule.days,
+          sprinkler.schedule.scaling,
+          sprinkler.schedule.shift,
+          daysBeforeNextRun
+        )
         continue
 
       work = {

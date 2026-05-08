@@ -19,4 +19,4 @@ while True:
 			tst.on()
 			#sleep(3)
 			input('Press enter to test next one...')
-			tst.off
+			tst.off()
